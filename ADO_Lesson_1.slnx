@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ADO_Lesson_1/ADO_Lesson_1.csproj" />
+  <Project Path="LibraryApp/LibraryApp.csproj" />
+</Solution>
