@@ -29,13 +29,13 @@
         private void InitializeComponent()
         {
             tabControl1 = new TabControl();
-            tabPage1 = new TabPage();
+            tabPageAuthors = new TabPage();
             btnSearch = new Button();
             btnDeleteAuthor = new Button();
             btnEditAuthor = new Button();
             btnAddAuthor = new Button();
             dataGridViewAuthors = new DataGridView();
-            tabPage2 = new TabPage();
+            tabPageBooks = new TabPage();
             btnSerch = new Button();
             btnDeleteBook = new Button();
             btnEditBook = new Button();
@@ -44,37 +44,38 @@
             txtSearch = new TextBox();
             labelSearch = new Label();
             btnLoadData = new Button();
+            listViewInfo = new ListView();
             tabControl1.SuspendLayout();
-            tabPage1.SuspendLayout();
+            tabPageAuthors.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewAuthors).BeginInit();
-            tabPage2.SuspendLayout();
+            tabPageBooks.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewBooks).BeginInit();
             SuspendLayout();
             // 
             // tabControl1
             // 
-            tabControl1.Controls.Add(tabPage1);
-            tabControl1.Controls.Add(tabPage2);
+            tabControl1.Controls.Add(tabPageAuthors);
+            tabControl1.Controls.Add(tabPageBooks);
             tabControl1.Location = new Point(-3, 62);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
             tabControl1.Size = new Size(858, 443);
             tabControl1.TabIndex = 0;
             // 
-            // tabPage1
+            // tabPageAuthors
             // 
-            tabPage1.Controls.Add(btnSearch);
-            tabPage1.Controls.Add(btnDeleteAuthor);
-            tabPage1.Controls.Add(btnEditAuthor);
-            tabPage1.Controls.Add(btnAddAuthor);
-            tabPage1.Controls.Add(dataGridViewAuthors);
-            tabPage1.Location = new Point(4, 29);
-            tabPage1.Name = "tabPage1";
-            tabPage1.Padding = new Padding(3);
-            tabPage1.Size = new Size(850, 410);
-            tabPage1.TabIndex = 0;
-            tabPage1.Text = "Authors";
-            tabPage1.UseVisualStyleBackColor = true;
+            tabPageAuthors.Controls.Add(btnSearch);
+            tabPageAuthors.Controls.Add(btnDeleteAuthor);
+            tabPageAuthors.Controls.Add(btnEditAuthor);
+            tabPageAuthors.Controls.Add(btnAddAuthor);
+            tabPageAuthors.Controls.Add(dataGridViewAuthors);
+            tabPageAuthors.Location = new Point(4, 29);
+            tabPageAuthors.Name = "tabPageAuthors";
+            tabPageAuthors.Padding = new Padding(3);
+            tabPageAuthors.Size = new Size(850, 410);
+            tabPageAuthors.TabIndex = 0;
+            tabPageAuthors.Text = "Authors";
+            tabPageAuthors.UseVisualStyleBackColor = true;
             // 
             // btnSearch
             // 
@@ -84,6 +85,7 @@
             btnSearch.TabIndex = 4;
             btnSearch.Text = "Search";
             btnSearch.UseVisualStyleBackColor = true;
+            btnSearch.Click += btnSearch_Click;
             // 
             // btnDeleteAuthor
             // 
@@ -93,6 +95,7 @@
             btnDeleteAuthor.TabIndex = 3;
             btnDeleteAuthor.Text = "Delete";
             btnDeleteAuthor.UseVisualStyleBackColor = true;
+            btnDeleteAuthor.Click += btnDeleteAuthor_Click;
             // 
             // btnEditAuthor
             // 
@@ -102,6 +105,7 @@
             btnEditAuthor.TabIndex = 2;
             btnEditAuthor.Text = "Edit";
             btnEditAuthor.UseVisualStyleBackColor = true;
+            btnEditAuthor.Click += btnEditAuthor_Click;
             // 
             // btnAddAuthor
             // 
@@ -111,6 +115,7 @@
             btnAddAuthor.TabIndex = 1;
             btnAddAuthor.Text = "Add";
             btnAddAuthor.UseVisualStyleBackColor = true;
+            btnAddAuthor.Click += btnAddAuthor_Click;
             // 
             // dataGridViewAuthors
             // 
@@ -121,20 +126,20 @@
             dataGridViewAuthors.Size = new Size(818, 330);
             dataGridViewAuthors.TabIndex = 0;
             // 
-            // tabPage2
+            // tabPageBooks
             // 
-            tabPage2.Controls.Add(btnSerch);
-            tabPage2.Controls.Add(btnDeleteBook);
-            tabPage2.Controls.Add(btnEditBook);
-            tabPage2.Controls.Add(btnAddBook);
-            tabPage2.Controls.Add(dataGridViewBooks);
-            tabPage2.Location = new Point(4, 29);
-            tabPage2.Name = "tabPage2";
-            tabPage2.Padding = new Padding(3);
-            tabPage2.Size = new Size(850, 410);
-            tabPage2.TabIndex = 1;
-            tabPage2.Text = "Books";
-            tabPage2.UseVisualStyleBackColor = true;
+            tabPageBooks.Controls.Add(btnSerch);
+            tabPageBooks.Controls.Add(btnDeleteBook);
+            tabPageBooks.Controls.Add(btnEditBook);
+            tabPageBooks.Controls.Add(btnAddBook);
+            tabPageBooks.Controls.Add(dataGridViewBooks);
+            tabPageBooks.Location = new Point(4, 29);
+            tabPageBooks.Name = "tabPageBooks";
+            tabPageBooks.Padding = new Padding(3);
+            tabPageBooks.Size = new Size(850, 410);
+            tabPageBooks.TabIndex = 1;
+            tabPageBooks.Text = "Books";
+            tabPageBooks.UseVisualStyleBackColor = true;
             // 
             // btnSerch
             // 
@@ -162,6 +167,7 @@
             btnEditBook.TabIndex = 3;
             btnEditBook.Text = "Edit";
             btnEditBook.UseVisualStyleBackColor = true;
+            btnEditBook.Click += btnEditBook_Click;
             // 
             // btnAddBook
             // 
@@ -171,6 +177,7 @@
             btnAddBook.TabIndex = 2;
             btnAddBook.Text = "Add";
             btnAddBook.UseVisualStyleBackColor = true;
+            btnAddBook.Click += btnAddBook_Click;
             // 
             // dataGridViewBooks
             // 
@@ -199,7 +206,7 @@
             // 
             // btnLoadData
             // 
-            btnLoadData.Location = new Point(927, 202);
+            btnLoadData.Location = new Point(715, -3);
             btnLoadData.Name = "btnLoadData";
             btnLoadData.Size = new Size(94, 78);
             btnLoadData.TabIndex = 3;
@@ -207,12 +214,21 @@
             btnLoadData.UseVisualStyleBackColor = true;
             btnLoadData.Click += btnLoadData_Click;
             // 
+            // listViewInfo
+            // 
+            listViewInfo.Location = new Point(861, 112);
+            listViewInfo.Name = "listViewInfo";
+            listViewInfo.Size = new Size(423, 330);
+            listViewInfo.TabIndex = 4;
+            listViewInfo.UseCompatibleStateImageBehavior = false;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.GradientActiveCaption;
-            ClientSize = new Size(1086, 508);
+            ClientSize = new Size(1296, 508);
+            Controls.Add(listViewInfo);
             Controls.Add(btnLoadData);
             Controls.Add(labelSearch);
             Controls.Add(txtSearch);
@@ -221,9 +237,9 @@
             Text = "Library app";
             Load += Form1_Load;
             tabControl1.ResumeLayout(false);
-            tabPage1.ResumeLayout(false);
+            tabPageAuthors.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridViewAuthors).EndInit();
-            tabPage2.ResumeLayout(false);
+            tabPageBooks.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridViewBooks).EndInit();
             ResumeLayout(false);
             PerformLayout();
@@ -232,9 +248,9 @@
         #endregion
 
         private TabControl tabControl1;
-        private TabPage tabPage1;
+        private TabPage tabPageAuthors;
         private DataGridView dataGridViewAuthors;
-        private TabPage tabPage2;
+        private TabPage tabPageBooks;
         private Button btnSearch;
         private Button btnDeleteAuthor;
         private Button btnEditAuthor;
@@ -247,5 +263,6 @@
         private Button btnAddBook;
         private Label labelSearch;
         private Button btnLoadData;
+        private ListView listViewInfo;
     }
 }
